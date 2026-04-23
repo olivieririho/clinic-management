@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Clinic Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <h2>Clinic System</h2>
+      <nav>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html">Appointments</a>
+      </nav>
+      <button id="logoutButton" class="logout-button">Logout</button>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Dashboard</h1>
+      </header>
+
+      <section class="summary-grid">
+        <div class="card summary-card">
+          <h3>Total Patients</h3>
+          <p id="totalPatients">0</p>
+        </div>
+        <div class="card summary-card">
+          <h3>Total Doctors</h3>
+          <p id="totalDoctors">0</p>
+        </div>
+        <div class="card summary-card">
+          <h3>Appointments Today</h3>
+          <p id="totalAppointmentsToday">0</p>
+        </div>
+      </section>
+
+      <section class="card report-card">
+        <div class="report-header">
+          <h2>Daily Appointment Report</h2>
+          <input type="date" id="reportDate" value="">
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Specialization</th>
+                <th>Date / Time</th>
+              </tr>
+            </thead>
+            <tbody id="reportBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments - Clinic Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <h2>Clinic System</h2>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html" class="active">Appointments</a>
+      </nav>
+      <button id="logoutButton" class="logout-button">Logout</button>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>Appointment Scheduling</h1>
+      </header>
+
+      <section class="card form-card">
+        <h2 id="appointmentFormTitle">Book Appointment</h2>
+        <form id="appointmentForm">
+          <input type="hidden" id="appointmentId">
+          <label>Patient</label>
+          <select id="appointmentPatient" required></select>
+          <label>Doctor</label>
+          <select id="appointmentDoctor" required></select>
+          <label>Date and Time</label>
+          <input type="datetime-local" id="appointmentDate" required>
+          <div class="form-actions">
+            <button type="submit">Save Appointment</button>
+            <button type="button" id="cancelAppointment" class="secondary-button">Cancel</button>
+          </div>
+        </form>
+        <div id="appointmentError" class="error-message"></div>
+      </section>
+
+      <section class="card table-card">
+        <h2>All Appointments</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Specialization</th>
+                <th>Date / Time</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/appointments.js"></script>
+</body>
+</html>
