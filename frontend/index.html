@@ -1,122 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clinic Management Login</title>
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <main class="login-page">
-    <div class="card login-card">
-      <h1>Clinic Appointment System</h1>
-      <p>Sign up first to create your account, or sign in if you already have one.</p>
-
-      <div class="auth-tabs">
-        <button id="signupTab" class="tab-button active">Sign Up</button>
-        <button id="loginTab" class="tab-button">Sign In</button>
-      </div>
-
-      <form id="signupForm" class="auth-form active">
-        <label>Username</label>
-        <input type="text" id="signupUsername" placeholder="newuser" required>
-        <label>Password</label>
-        <input type="password" id="signupPassword" placeholder="••••••••" required>
-        <label>Confirm Password</label>
-        <input type="password" id="signupPasswordConfirm" placeholder="••••••••" required>
-        <button type="submit">Create Account</button>
-      </form>
-
-      <form id="loginForm" class="auth-form">
-        <label>Username</label>
-        <input type="text" id="username" placeholder="admin" required>
-        <label>Password</label>
-        <input type="password" id="password" placeholder="••••••••" required>
-        <button type="submit">Sign In</button>
-      </form>
-
-      <div id="authError" class="error-message"></div>
-    </div>
-  </main>
-  <script src="js/auth.js"></script>
-  <script>
-    const signupTab = document.getElementById('signupTab');
-    const loginTab = document.getElementById('loginTab');
-    const signupForm = document.getElementById('signupForm');
-    const loginForm = document.getElementById('loginForm');
-    const errorBox = document.getElementById('authError');
-
-    const showForm = (formToShow) => {
-      errorBox.textContent = '';
-      signupForm.classList.toggle('active', formToShow === 'signup');
-      loginForm.classList.toggle('active', formToShow === 'login');
-      signupTab.classList.toggle('active', formToShow === 'signup');
-      loginTab.classList.toggle('active', formToShow === 'login');
-    };
-
-    signupTab.addEventListener('click', () => showForm('signup'));
-    loginTab.addEventListener('click', () => showForm('login'));
-
-    signupForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      errorBox.textContent = '';
-
-      const username = document.getElementById('signupUsername').value.trim();
-      const password = document.getElementById('signupPassword').value;
-      const confirmPassword = document.getElementById('signupPasswordConfirm').value;
-
-      if (password !== confirmPassword) {
-        errorBox.textContent = 'Passwords must match.';
-        return;
-      }
-
-      try {
-        const response = await fetch(`${apiBase}/auth/signup`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        });
-
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.error || 'Signup failed');
-        }
-
-        localStorage.setItem('clinicToken', data.token);
-        window.location.href = 'dashboard.html';
-      } catch (error) {
-        errorBox.textContent = error.message;
-      }
-    });
-
-    loginForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      errorBox.textContent = '';
-
-      const username = document.getElementById('username').value.trim();
-      const password = document.getElementById('password').value;
-
-      try {
-        const response = await fetch(`${apiBase}/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        });
-
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.error || 'Login failed');
-        }
-
-        localStorage.setItem('clinicToken', data.token);
-        window.location.href = 'dashboard.html';
-      } catch (error) {
-        errorBox.textContent = error.message;
-      }
-    });
-
-    showForm('signup');
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinic Management</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

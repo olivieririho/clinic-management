@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const pool = require('../db');
 
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'clinic_secret_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'clinic_secret_key_2026';
 const TOKEN_EXPIRY = '8h';
 
 router.post('/signup', async (req, res, next) => {
